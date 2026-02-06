@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Learning Progress | Smart Course Recommendation</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f7f9fb;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:white;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+.logout-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 16px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:6px;
+    border:1px solid #e5e7eb;
+}
+
+h2{
+    text-align:center;
+    color:#2563eb;
+    margin-bottom:30px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    text-align:left;
+}
+
+th{
+    background:#f1f5f9;
+}
+
+/* PROGRESS BAR */
+.progress-bar{
+    width:100%;
+    background:#e5e7eb;
+    border-radius:6px;
+    overflow:hidden;
+}
+
+.progress{
+    height:12px;
+    background:#22c55e;
+}
+
+/* STATUS */
+.completed{
+    color:green;
+    font-weight:bold;
+}
+
+.inprogress{
+    color:#f59e0b;
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#f1f5f9;
+    margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SmartCourse</div>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+<h2>Your Learning Progress</h2>
+
+<table>
+<thead>
+<tr>
+<th>Course</th>
+<th>Progress</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="progressTable">
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+© 2026 Smart Course Recommendation System
+</footer>
+
+<script>
+
+/* ✅ BLOCK ACCESS IF NOT LOGGED IN */
+const email = localStorage.getItem("userEmail");
+
+if(!email){
+alert("Please login first!");
+window.location.href="login.html";
+}
+
+/* ✅ SAMPLE COURSE DATA
+   (Later this can come from recommendation page) */
+
+let courses = JSON.parse(localStorage.getItem("enrolledCourses"));
+
+if(!courses){
+
+courses = [
+
+{ name:"Python for Data Science", progress:80 },
+{ name:"Machine Learning Basics", progress:45 },
+{ name:"SQL Fundamentals", progress:100 }
+
+];
+
+localStorage.setItem("enrolledCourses",
+JSON.stringify(courses));
+}
+
+/* ✅ DISPLAY COURSES */
+
+const table = document.getElementById("progressTable");
+
+courses.forEach(course=>{
+
+let status = "";
+let statusClass="";
+
+if(course.progress===100){
+status="Completed";
+statusClass="completed";
+}
+else{
+status="In Progress";
+statusClass="inprogress";
+}
+
+table.innerHTML+=`
+<tr>
+<td>${course.name}</td>
+
+<td>
+<div class="progress-bar">
+<div class="progress" style="width:${course.progress}%"></div>
+</div>
+${course.progress}%
+</td>
+
+<td class="${statusClass}">
+${status}
+</td>
+
+</tr>
+`;
+
+});
+
+/* ✅ LOGOUT */
+function logout(){
+
+localStorage.removeItem("userEmail");
+localStorage.removeItem("loginTime");
+
+alert("Logged out successfully!");
+window.location.href="login.html";
+
+}
+
+</script>
+
+</body>
+</html>

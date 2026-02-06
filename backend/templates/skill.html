@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Skill Input</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f7f9fb;
+margin:0;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+padding:15px 40px;
+background:white;
+border-bottom:1px solid #ddd;
+}
+
+.container{
+max-width:950px;
+margin:40px auto;
+background:white;
+padding:40px;
+border-radius:6px;
+}
+
+.category{
+margin-top:25px;
+}
+
+.skills{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.skill-item{
+border:1px solid #ddd;
+padding:8px;
+border-radius:4px;
+}
+
+button{
+margin-top:25px;
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.flow{
+text-align:center;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.count{
+text-align:center;
+color:#2563eb;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>SmartCourse</h2>
+<button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+<h2>Select Your Skills</h2>
+
+<div class="flow">
+Profile ✔ → Skills ✔ → Career → Gap → Recommendation
+</div>
+
+<p style="text-align:center;">
+Select the skills you currently possess to receive accurate course recommendations.
+</p>
+
+<div class="count">
+<span id="skillCount">0</span> skills selected (Max 8)
+</div>
+
+<form id="skillForm">
+
+<!-- Programming -->
+<div class="category">
+<h3>Programming</h3>
+<div class="skills">
+
+<label class="skill-item"><input type="checkbox" value="Python"> Python</label>
+<label class="skill-item"><input type="checkbox" value="Java"> Java</label>
+<label class="skill-item"><input type="checkbox" value="C++"> C++</label>
+<label class="skill-item"><input type="checkbox" value="JavaScript"> JavaScript</label>
+<label class="skill-item"><input type="checkbox" value="SQL"> SQL</label>
+<label class="skill-item"><input type="checkbox" value="R Programming"> R Programming</label>
+
+</div>
+</div>
+
+<!-- Data -->
+<div class="category">
+<h3>Data Science & AI</h3>
+<div class="skills">
+
+<label class="skill-item"><input type="checkbox" value="Machine Learning"> Machine Learning</label>
+<label class="skill-item"><input type="checkbox" value="Deep Learning"> Deep Learning</label>
+<label class="skill-item"><input type="checkbox" value="Statistics"> Statistics</label>
+<label class="skill-item"><input type="checkbox" value="Data Visualization"> Data Visualization</label>
+<label class="skill-item"><input type="checkbox" value="Natural Language Processing"> NLP</label>
+<label class="skill-item"><input type="checkbox" value="Big Data"> Big Data</label>
+
+</div>
+</div>
+
+<!-- Web -->
+<div class="category">
+<h3>Web & App Development</h3>
+<div class="skills">
+
+<label class="skill-item"><input type="checkbox" value="HTML"> HTML</label>
+<label class="skill-item"><input type="checkbox" value="CSS"> CSS</label>
+<label class="skill-item"><input type="checkbox" value="React"> React</label>
+<label class="skill-item"><input type="checkbox" value="Node.js"> Node.js</label>
+<label class="skill-item"><input type="checkbox" value="MongoDB"> MongoDB</label>
+<label class="skill-item"><input type="checkbox" value="Android Development"> Android Development</label>
+
+</div>
+</div>
+
+<!-- Core -->
+<div class="category">
+<h3>Core Computer Science</h3>
+<div class="skills">
+
+<label class="skill-item"><input type="checkbox" value="Data Structures"> Data Structures</label>
+<label class="skill-item"><input type="checkbox" value="Algorithms"> Algorithms</label>
+<label class="skill-item"><input type="checkbox" value="Operating Systems"> Operating Systems</label>
+<label class="skill-item"><input type="checkbox" value="Computer Networks"> Computer Networks</label>
+<label class="skill-item"><input type="checkbox" value="Database Management"> DBMS</label>
+
+</div>
+</div>
+
+<!-- Cloud -->
+<div class="category">
+<h3>Cloud & Security</h3>
+<div class="skills">
+
+<label class="skill-item"><input type="checkbox" value="Cloud Computing"> Cloud Computing</label>
+<label class="skill-item"><input type="checkbox" value="Linux"> Linux</label>
+<label class="skill-item"><input type="checkbox" value="Networking"> Networking</label>
+<label class="skill-item"><input type="checkbox" value="DevOps"> DevOps</label>
+<label class="skill-item"><input type="checkbox" value="Ethical Hacking"> Ethical Hacking</label>
+
+</div>
+</div>
+
+<button type="submit">Save Skills & Continue</button>
+
+</form>
+
+</div>
+
+<script>
+
+/* LOGIN CHECK */
+if(!localStorage.getItem("userEmail")){
+alert("Login first");
+window.location.href="login.html";
+}
+
+const boxes=document.querySelectorAll("input[type='checkbox']");
+const count=document.getElementById("skillCount");
+
+/* COUNT + LIMIT */
+boxes.forEach(box=>{
+box.addEventListener("change",()=>{
+
+let checked=document.querySelectorAll("input:checked");
+
+if(checked.length>8){
+alert("Select up to 8 skills.");
+box.checked=false;
+return;
+}
+
+count.textContent=checked.length;
+
+});
+});
+
+/* AUTO FILL */
+const saved=JSON.parse(localStorage.getItem("userSkills"));
+
+if(saved){
+boxes.forEach(b=>{
+if(saved.includes(b.value)){
+b.checked=true;
+}
+});
+count.textContent=saved.length;
+}
+
+/* SAVE */
+document.getElementById("skillForm")
+.addEventListener("submit",e=>{
+e.preventDefault();
+
+let selected=[];
+
+document.querySelectorAll("input:checked")
+.forEach(s=>selected.push(s.value));
+
+if(selected.length===0){
+alert("Select at least one skill");
+return;
+}
+
+localStorage.setItem("userSkills",
+JSON.stringify(selected));
+
+window.location.href="career";
+});
+
+function logout(){
+localStorage.clear();
+window.location.href="login";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback | Smart Course Recommendation System</title>
+
+  <!-- INLINE CSS -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f9fafb;
+      color: #1f2933;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      padding: 15px 40px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #1d4ed8;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      flex: 1;
+      max-width: 700px;
+      margin: 50px auto;
+      background-color: #ffffff;
+      padding: 40px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #1d4ed8;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      display: block;
+      margin: auto;
+      padding: 10px 30px;
+      font-size: 15px;
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    .success-message {
+      text-align: center;
+      margin-top: 20px;
+      color: #15803d;
+      font-size: 15px;
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #f3f4f6;
+      font-size: 13px;
+      color: #4b5563;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">SmartCourse</div>
+  </header>
+
+  <!-- FEEDBACK FORM -->
+  <div class="container">
+    <h2>User Feedback</h2>
+
+    <form id="feedbackForm">
+      <label for="rating">Course Rating</label>
+      <select id="rating" required>
+        <option value="">-- Select Rating --</option>
+        <option value="5">Excellent</option>
+        <option value="4">Very Good</option>
+        <option value="3">Good</option>
+        <option value="2">Average</option>
+        <option value="1">Poor</option>
+      </select>
+
+      <label for="comments">Feedback / Comments</label>
+      <textarea id="comments" placeholder="Enter your feedback here..." required></textarea>
+
+      <button type="submit">Submit Feedback</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      Thank you! Your feedback has been submitted successfully.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Smart Course Recommendation System
+  </footer>
+
+  <!-- INLINE JAVASCRIPT -->
+  <script>
+    document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const rating = document.getElementById("rating").value;
+      const comments = document.getElementById("comments").value;
+
+      // Store feedback (frontend-only simulation)
+      const feedbackData = {
+        rating: rating,
+        comments: comments,
+        submittedAt: new Date().toLocaleString()
+      };
+
+      localStorage.setItem("userFeedback", JSON.stringify(feedbackData));
+
+      // Show success message
+      document.getElementById("successMessage").style.display = "block";
+
+      // Clear form
+      document.getElementById("feedbackForm").reset();
+    });
+  </script>
+
+</body>
+</html>

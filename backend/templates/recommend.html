@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Recommendations | Smart Course Recommendation</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f7f9fb;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:white;
+border-bottom:1px solid #e5e7eb;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+color:#2563eb;
+}
+
+.logout-btn{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 16px;
+border-radius:4px;
+cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+max-width:1100px;
+margin:40px auto;
+background:white;
+padding:40px;
+border-radius:6px;
+border:1px solid #e5e7eb;
+}
+
+/* SUMMARY BOX */
+.summary{
+background:#f1f5f9;
+padding:20px;
+border-radius:6px;
+margin-bottom:30px;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:14px;
+border-bottom:1px solid #e5e7eb;
+text-align:left;
+}
+
+th{
+background:#f1f5f9;
+}
+
+/* BUTTON */
+.enroll-btn{
+background:#2563eb;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:4px;
+cursor:pointer;
+}
+
+.enroll-btn:hover{
+background:#1e40af;
+}
+
+/* EMPTY STATE */
+.empty{
+text-align:center;
+padding:40px;
+background:#ecfdf5;
+border-radius:6px;
+color:#065f46;
+font-size:18px;
+}
+
+footer{
+text-align:center;
+padding:15px;
+background:#f1f5f9;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">SmartCourse</div>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+<h2>Personalized Course Recommendations</h2>
+
+<!-- SUMMARY -->
+<div class="summary" id="summaryBox"></div>
+
+<!-- EMPTY STATE -->
+<div id="emptyState" class="empty" style="display:none;">
+🎉 You already meet the skill requirements!  
+<br><br>
+Advanced courses are recommended for career growth.
+</div>
+
+<!-- TABLE -->
+<table id="recommendTable" style="display:none;">
+<thead>
+<tr>
+<th>Course</th>
+<th>Skill Covered</th>
+<th>Difficulty</th>
+<th>Duration</th>
+<th>Reason</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+</table>
+
+</div>
+
+<footer>
+© 2026 Smart Course Recommendation System
+</footer>
+
+<script>
+
+/* ✅ LOGIN PROTECTION */
+const email = localStorage.getItem("userEmail");
+
+if(!email){
+alert("Please login first!");
+window.location.href="login.html";
+}
+
+/* ===============================
+   CAREER SKILLS DATABASE
+================================ */
+
+const careerSkills={
+
+"Data Scientist":["Python","Machine Learning","Statistics","SQL"],
+
+"AI Engineer":["Python","Deep Learning","Machine Learning"],
+
+"Web Developer":["HTML","CSS","JavaScript"],
+
+"Software Engineer":["Data Structures","Algorithms","Programming"],
+
+"Cyber Security Analyst":["Networking","Linux","Security Basics"]
+
+};
+
+/* ===============================
+   COURSE DATABASE
+================================ */
+
+const courseDB=[
+
+{
+course:"Python for Beginners",
+skill:"Python",
+difficulty:"Beginner",
+duration:"6 Weeks"
+},
+
+{
+course:"Machine Learning Fundamentals",
+skill:"Machine Learning",
+difficulty:"Intermediate",
+duration:"8 Weeks"
+},
+
+{
+course:"Statistics for Data Science",
+skill:"Statistics",
+difficulty:"Beginner",
+duration:"5 Weeks"
+},
+
+{
+course:"SQL Mastery",
+skill:"SQL",
+difficulty:"Beginner",
+duration:"4 Weeks"
+},
+
+{
+course:"Deep Learning Essentials",
+skill:"Deep Learning",
+difficulty:"Advanced",
+duration:"10 Weeks"
+},
+
+{
+course:"Full Stack Web Development",
+skill:"JavaScript",
+difficulty:"Intermediate",
+duration:"8 Weeks"
+},
+
+{
+course:"Data Structures in Depth",
+skill:"Data Structures",
+difficulty:"Intermediate",
+duration:"6 Weeks"
+},
+
+{
+course:"Cyber Security Basics",
+skill:"Security Basics",
+difficulty:"Beginner",
+duration:"5 Weeks"
+}
+
+];
+
+/* ===============================
+   FETCH USER DATA
+================================ */
+
+const career=localStorage.getItem("careerGoal");
+const userSkills=JSON.parse(localStorage.getItem("userSkills")) || [];
+
+const requiredSkills=careerSkills[career] || [];
+
+/* FIND SKILL GAP */
+const missingSkills=requiredSkills.filter(
+skill=>!userSkills.includes(skill)
+);
+
+/* SUMMARY TEXT */
+document.getElementById("summaryBox").innerHTML=`
+<strong>Career Goal:</strong> ${career || "Not Selected"}<br><br>
+<strong>Missing Skills:</strong> ${
+missingSkills.length>0 ? missingSkills.join(", ") : "None"
+}
+<br><br>
+✔ Based on your skill gap analysis, the following courses are recommended.
+`;
+
+/* ===============================
+   EMPTY STATE
+================================ */
+
+if(missingSkills.length===0){
+
+document.getElementById("emptyState").style.display="block";
+
+}else{
+
+document.getElementById("recommendTable").style.display="table";
+
+const table=document.getElementById("tableBody");
+
+/* MATCH COURSES */
+const recommendedCourses=courseDB.filter(course=>
+missingSkills.includes(course.skill)
+).slice(0,5); // limit results
+
+recommendedCourses.forEach(course=>{
+
+table.innerHTML+=`
+<tr>
+
+<td>${course.course}</td>
+<td>${course.skill}</td>
+<td>${course.difficulty}</td>
+<td>${course.duration}</td>
+
+<td>
+Recommended because you are missing 
+<strong>${course.skill}</strong> required for 
+<strong>${career}</strong>.
+</td>
+
+<td>
+<button class="enroll-btn"
+onclick='enrollCourse(${JSON.stringify(course)})'>
+Enroll
+</button>
+</td>
+
+</tr>
+`;
+
+});
+
+}
+
+/* ===============================
+   ENROLL FUNCTION
+================================ */
+
+function enrollCourse(course){
+
+let enrolled=
+JSON.parse(localStorage.getItem("enrolledCourses")) || [];
+
+enrolled.push({
+name:course.course,
+progress:0
+});
+
+localStorage.setItem("enrolledCourses",
+JSON.stringify(enrolled));
+
+alert("Course enrolled successfully!");
+
+}
+
+/* ===============================
+   LOGOUT
+================================ */
+
+function logout(){
+
+localStorage.removeItem("userEmail");
+localStorage.removeItem("loginTime");
+
+alert("Logged out successfully!");
+
+window.location.href="login";
+
+}
+
+</script>
+
+</body>
+</html>

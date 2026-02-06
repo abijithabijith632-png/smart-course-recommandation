@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Aspiration</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f7f9fb;
+}
+
+.container{
+max-width:700px;
+margin:40px auto;
+background:white;
+padding:40px;
+border-radius:6px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:4px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Select Your Career Aspiration</h2>
+
+<form id="careerForm">
+
+<label><input type="radio" name="career" value="Data Scientist"> Data Scientist</label><br>
+<label><input type="radio" name="career" value="Machine Learning Engineer"> Machine Learning Engineer</label><br>
+<label><input type="radio" name="career" value="AI Engineer"> AI Engineer</label><br>
+<label><input type="radio" name="career" value="Full Stack Developer"> Full Stack Developer</label><br>
+<label><input type="radio" name="career" value="Software Engineer"> Software Engineer</label><br>
+<label><input type="radio" name="career" value="Cloud Engineer"> Cloud Engineer</label><br>
+<label><input type="radio" name="career" value="Cybersecurity Analyst"> Cybersecurity Analyst</label><br>
+<label><input type="radio" name="career" value="Mobile App Developer"> Mobile App Developer</label><br>
+<label><input type="radio" name="career" value="Data Analyst"> Data Analyst</label><br>
+
+<br><br>
+
+<label>Preferred Course Duration</label>
+
+<select id="duration">
+<option value="short">3–4 Weeks</option>
+<option value="medium">6–8 Weeks</option>
+<option value="long">10–12 Weeks</option>
+</select>
+
+<button type="submit">Continue</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("careerForm")
+.addEventListener("submit",e=>{
+
+e.preventDefault();
+
+const career=document.querySelector(
+"input[name='career']:checked"
+);
+
+if(!career){
+alert("Select a career");
+return;
+}
+
+localStorage.setItem("careerGoal",
+career.value);
+
+localStorage.setItem("preferredDuration",
+document.getElementById("duration").value);
+
+window.location.href="gap";
+
+});
+
+</script>
+
+</body>
+</html>
